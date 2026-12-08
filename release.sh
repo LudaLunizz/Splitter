@@ -51,6 +51,9 @@ case "$FROM" in
   *) fail "$NAME is from run $RUN ($FROM), not a successful run of release.yml" ;;
 esac
 
+# gh-guard checks a release from the clone it belongs to, so gh release
+# create runs from this script's folder, not from the download folder.
+CLONE=$(cd "$(dirname "$0")" && pwd)
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 gh run download "$RUN" --repo "$REPO" --name "$NAME" --dir "$WORK/files"
@@ -64,7 +67,8 @@ present=$(ls | grep -vx SHA256SUMS.txt | sort || true)
 echo "files:"
 sed 's/^/  /' SHA256SUMS.txt
 
-gh release create "$TAG" --repo "$REPO" ./* \
+cd "$CLONE"
+gh release create "$TAG" --repo "$REPO" "$WORK"/files/* \
   --title "Splitter ${TAG#v} (test-signed)" \
   --notes "BananaSplit's own virtual cables, one for each of its sixteen channels (Splitter 1 to 8 for the strips, Splitter A1 to A5 and B1 to B3 for the buses). This build is test-signed: it installs only on a PC in test-signing mode. See README.txt in the zip." \
   --prerelease \
