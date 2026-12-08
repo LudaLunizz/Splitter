@@ -190,8 +190,13 @@ for n in range(1, 7):
     expected_names += [f'Splitter {n}', f'Splitter {n} Output']
 for bus in ('A1', 'A2', 'A3', 'B1', 'B2'):
     expected_names += [f'Splitter {bus} Input', f'Splitter {bus}']
-if count != 11:
-    bad(f'{count} cables; the names below are for 11')
+# cables 12..16 (0.3.0) come after the first eleven, so those keep their place
+for n in (7, 8):
+    expected_names += [f'Splitter {n}', f'Splitter {n} Output']
+for bus in ('A4', 'A5', 'B3'):
+    expected_names += [f'Splitter {bus} Input', f'Splitter {bus}']
+if count != 16:
+    bad(f'{count} cables; the names below are for 16')
 else:
     got = []
     for n in range(1, count + 1):

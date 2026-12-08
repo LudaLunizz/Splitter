@@ -6,7 +6,7 @@
 
 Splitter is BananaSplit's own set of virtual cables, packaged separately
 from BananaSplit. It gives every BananaSplit channel a cable of its own:
-the six input strips and the five buses. With it, BananaSplit for Windows
+the eight input strips and the eight buses. With it, BananaSplit for Windows
 doesn't need VB-Audio's cables any more.
 
 A strip's cable takes sound from apps into the strip, and the cable's number
@@ -20,6 +20,8 @@ is the strip's number:
 | 4 | `Splitter 4` | `Splitter 4 Output` → strip 4 |
 | 5 | `Splitter 5` | `Splitter 5 Output` → strip 5 |
 | 6 | `Splitter 6` | `Splitter 6 Output` → strip 6 |
+| 12 | `Splitter 7` | `Splitter 7 Output` → strip 7 |
+| 13 | `Splitter 8` | `Splitter 8 Output` → strip 8 |
 
 A bus's cable works the other way round: it makes the bus's mix a
 microphone that apps can record, and the cable is named after the bus:
@@ -31,6 +33,16 @@ microphone that apps can record, and the cable is named after the bus:
 | 9 | bus A3 → `Splitter A3 Input` | `Splitter A3` |
 | 10 | bus B1 → `Splitter B1 Input` | `Splitter B1` |
 | 11 | bus B2 → `Splitter B2 Input` | `Splitter B2` |
+| 14 | bus A4 → `Splitter A4 Input` | `Splitter A4` |
+| 15 | bus A5 → `Splitter A5 Input` | `Splitter A5` |
+| 16 | bus B3 → `Splitter B3 Input` | `Splitter B3` |
+
+BananaSplit calls buses A1 to A5 V1 to V5 since 2.8.25; the cables keep the
+A names, which BananaSplit still reads. Cables 12 to 16 came in 0.3.0, for
+BananaSplit's larger layouts (2.9.34 and later: up to 8 strips, V1 to V5 and
+B1 to B3). They are numbered after the first eleven so that those keep
+their place in Windows: an update from 0.2.x leaves the devices apps already
+use alone. BananaSplit uses a cable only while its channel is in the layout.
 
 In both tables, the device you pick in other apps is the one with the short
 name. Windows shows each device with the device name after it, for example
@@ -53,8 +65,8 @@ When a channel's virtual cable is switched on in its menu:
 - bus B1 (say) plays into `Splitter B1 Input`, and its menu says
   `Splitter B1`, the device to pick as the app's microphone.
 
-The strips and B1, B2 have their cables switched on to begin with; A1 to A3
-are the speakers and headsets, so theirs are off. Without Splitter,
+The strips and B1 to B3 have their cables switched on to begin with; A1 to
+A5 (BananaSplit's V1 to V5) have theirs off. Without Splitter,
 BananaSplit falls back to VB-Audio cables, as before, and it uses VB-Audio
 cables for any channel whose Splitter cable is missing (for example,
 switched off in the Windows sound settings).
@@ -70,14 +82,14 @@ input records the real microphone.
 `windows/driver` is a WaveRT audio driver (PortCls and KMDF). It is a fork
 of Microsoft's
 [SimpleAudioSample](https://github.com/microsoft/Windows-driver-samples/tree/main/audio/simpleaudiosample),
-which is under the MS-PL licence. It has twenty-two endpoints: a render and
+which is under the MS-PL licence. It has thirty-two endpoints: a render and
 a capture endpoint for each cable.
 
 - **Data path:** the render endpoint of cable N converts what is played
   into it to 32-bit float and pushes it into ring N. The capture endpoint of
   the same cable pulls it out again, so the two halves of a cable may use
-  different sample formats. Each ring holds 0.68 s (256 KiB, so 2.75 MiB
-  for the eleven cables). (`Source/Utilities/cablering.*`)
+  different sample formats. Each ring holds 0.68 s (256 KiB, so 4 MiB
+  for the sixteen cables). (`Source/Utilities/cablering.*`)
 - **Clock:** both halves are clocked by the performance counter at exactly
   48 kHz, so they never drift apart. Both move the cable on the driver's
   1 ms timer, whatever packet size their apps use and whether they are
@@ -216,7 +228,7 @@ Version 0.2.4 has not been run on a real PC yet. What has been checked:
   SDK headers (Release and Debug, Windows 10 2004 and the newest target),
   with no new warnings;
 - `tests/inf_check.py` checks that the INF, the endpoint GUIDs and the
-  filter tables agree for all eleven cables;
+  filter tables agree for all sixteen cables;
 - `tests/cablerule_test.cpp` passes;
 - `tests/install_scripts_test.ps1` runs `install.ps1` and `uninstall.ps1`
   under pwsh 7 with stand-ins for the Windows parts (32 cases, one of them compiles
@@ -225,7 +237,7 @@ Version 0.2.4 has not been run on a real PC yet. What has been checked:
 
 Still to check on a real PC in test mode:
 
-- all twenty-two endpoints appear with their names, and the bus cables'
+- all thirty-two endpoints appear with their names, and the bus cables'
   recording halves show as microphones;
 - audio passes through each cable in all three formats;
 - an app in exclusive mode, event-driven with 512-frame packets, and one
@@ -233,7 +245,7 @@ Still to check on a real PC in test mode:
 - the latency;
 - running for a long time without glitches;
 - install, update (0.2.4 over 0.2.3) and uninstall, and that BananaSplit
-  recognises all eleven cables afterwards;
+  recognises all sixteen cables afterwards;
 - Driver Verifier.
 
 ## Contributing

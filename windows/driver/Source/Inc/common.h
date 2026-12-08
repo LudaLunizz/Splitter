@@ -121,7 +121,7 @@ Abstract:
 #define MINADAPTER_POOLTAG          'aSpS'
 
 //
-// Splitter: eleven cables, one for each BananaSplit channel. A cable is a
+// Splitter: sixteen cables, one for each BananaSplit channel. A cable is a
 // render endpoint (a playback device) and a capture endpoint (a recording
 // device); the two halves share one ring buffer (see cablering.h).
 //
@@ -130,8 +130,10 @@ Abstract:
 //   Cables 7..11 belong to buses A1, A2, A3, B1, B2: the bus plays into
 //   "Splitter B1 Input" (say), and apps record "Splitter B1" as their
 //   microphone.
+//   Cables 12, 13 belong to strips 7, 8 and 14..16 to buses A4, A5, B3
+//   (added in 0.3.0 at the end, so cables 1..11 keep their endpoints).
 //
-#define SPLITTER_CABLE_COUNT        11
+#define SPLITTER_CABLE_COUNT        16
 
 typedef enum
 {
@@ -146,6 +148,11 @@ typedef enum
     eCableRender9,
     eCableRender10,
     eCableRender11,
+    eCableRender12,
+    eCableRender13,
+    eCableRender14,
+    eCableRender15,
+    eCableRender16,
     eCableCapture1,
     eCableCapture2,
     eCableCapture3,
@@ -157,6 +164,11 @@ typedef enum
     eCableCapture9,
     eCableCapture10,
     eCableCapture11,
+    eCableCapture12,
+    eCableCapture13,
+    eCableCapture14,
+    eCableCapture15,
+    eCableCapture16,
     eMaxDeviceType,
 } eDeviceType;
 

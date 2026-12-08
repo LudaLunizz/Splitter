@@ -1,10 +1,10 @@
 Splitter @VERSION@ for Windows - BananaSplit's own virtual cables, one per channel
 ==================================================================================
 
-Splitter adds eleven virtual cables to Windows, one for each BananaSplit
+Splitter adds sixteen virtual cables to Windows, one for each BananaSplit
 channel.
 
-The six input strips. The cable of strip N (1 to 6) is:
+The eight input strips. The cable of strip N (1 to 8) is:
 
   "Splitter N"          a playback device. Choose it as an app's output
                         (Discord, a browser, OBS, a game) to send that app
@@ -13,7 +13,8 @@ The six input strips. The cable of strip N (1 to 6) is:
                         records it, so whatever plays into "Splitter N"
                         arrives on strip N.
 
-The five buses (A1, A2, A3, B1, B2). The cable of bus B1, say, is:
+The eight buses (A1 to A5, B1 to B3; BananaSplit calls A1 to A5 V1 to V5).
+The cable of bus B1, say, is:
 
   "Splitter B1"         a recording device. Choose it as an app's
                         microphone (Discord, OBS, a call) and the app hears
@@ -22,8 +23,9 @@ The five buses (A1, A2, A3, B1, B2). The cable of bus B1, say, is:
                         it.
 
 In BananaSplit, each channel's menu switches its cable on or off. The
-strips and B1, B2 have theirs on to begin with; A1 to A3 play on your
-speakers or headset, and have theirs off.
+strips and B1 to B3 have theirs on to begin with; A1 to A5 have theirs off.
+Strips 7, 8 and buses V4, V5, B3 are used only once you add them with
+the + buttons (BananaSplit 2.9.34 and later).
 
 All cables run at 48 kHz stereo. The sample format (16-bit, 24-bit or
 32-bit float) can be set per device under Sound settings > device >
@@ -33,7 +35,7 @@ Properties > Advanced. Each cable adds about 30 ms of delay.
 Install
 -------
 Double-click install.cmd and allow it to make changes. It installs the
-driver and creates the eleven cables. Running it again updates the driver.
+driver and creates the sixteen cables. Running it again updates the driver.
 
 If Splitter 0.1.0 is installed, double-click uninstall.cmd first (and
 restart if it asks), then install.cmd. install.cmd checks for this.

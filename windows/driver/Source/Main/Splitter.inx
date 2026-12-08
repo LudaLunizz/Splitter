@@ -1,12 +1,14 @@
 ;
-; Splitter: BananaSplit's own virtual cables, one for each of its eleven
-; channels.
+; Splitter: BananaSplit's own virtual cables, one for each of its sixteen
+; channels (8 input strips, 8 buses).
 ;
-; Cables 1..6 belong to input strips 1..6. Cable N is two endpoints:
+; Cables 1..6 (and 12, 13) belong to input strips 1..6 (and 7, 8). Cable N is two endpoints:
 ; "Splitter N" (a playback device apps play into) and "Splitter N Output"
 ; (a recording device; BananaSplit's input strip N records it).
 ;
-; Cables 7..11 belong to buses A1, A2, A3, B1 and B2, the other way round:
+; Cables 7..11 belong to buses A1, A2, A3, B1 and B2, and cables 12..16 (added
+; in 0.3.0, after the first eleven so those keep their identity in Windows)
+; to strips 7, 8 and buses A4, A5, B3. A bus's cable is the other way round:
 ; "Splitter B1 Input" (say; a playback device that bus B1 plays into) and
 ; "Splitter B1" (a recording device: apps pick it as their microphone).
 ;
@@ -109,6 +111,26 @@ HKR,MediaCategories\%Render11NameGUID%,Name,,%Render11Name%
 HKR,MediaCategories\%Render11NameGUID%,Display,1,00,00,00,00
 HKR,MediaCategories\%Capture11NameGUID%,Name,,%Capture11Name%
 HKR,MediaCategories\%Capture11NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Render12NameGUID%,Name,,%Render12Name%
+HKR,MediaCategories\%Render12NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Capture12NameGUID%,Name,,%Capture12Name%
+HKR,MediaCategories\%Capture12NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Render13NameGUID%,Name,,%Render13Name%
+HKR,MediaCategories\%Render13NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Capture13NameGUID%,Name,,%Capture13Name%
+HKR,MediaCategories\%Capture13NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Render14NameGUID%,Name,,%Render14Name%
+HKR,MediaCategories\%Render14NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Capture14NameGUID%,Name,,%Capture14Name%
+HKR,MediaCategories\%Capture14NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Render15NameGUID%,Name,,%Render15Name%
+HKR,MediaCategories\%Render15NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Capture15NameGUID%,Name,,%Capture15Name%
+HKR,MediaCategories\%Capture15NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Render16NameGUID%,Name,,%Render16Name%
+HKR,MediaCategories\%Render16NameGUID%,Display,1,00,00,00,00
+HKR,MediaCategories\%Capture16NameGUID%,Name,,%Capture16Name%
+HKR,MediaCategories\%Capture16NameGUID%,Display,1,00,00,00,00
 
 ;======================================================
 ; render interfaces: cable 1
@@ -330,6 +352,110 @@ HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 ; Opt in to pull (event-driven) mode.
 HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 
+
+;======================================================
+; render interfaces: cable 12
+;======================================================
+[SPLITTER.I.WaveRender12]
+AddReg = SPLITTER.I.WaveRender12.AddReg
+
+[SPLITTER.I.WaveRender12.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render12Name%
+
+[SPLITTER.I.TopologyRender12]
+AddReg = SPLITTER.I.TopologyRender12.AddReg
+
+[SPLITTER.I.TopologyRender12.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render12Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; render interfaces: cable 13
+;======================================================
+[SPLITTER.I.WaveRender13]
+AddReg = SPLITTER.I.WaveRender13.AddReg
+
+[SPLITTER.I.WaveRender13.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render13Name%
+
+[SPLITTER.I.TopologyRender13]
+AddReg = SPLITTER.I.TopologyRender13.AddReg
+
+[SPLITTER.I.TopologyRender13.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render13Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; render interfaces: cable 14 (bus A4)
+;======================================================
+[SPLITTER.I.WaveRender14]
+AddReg = SPLITTER.I.WaveRender14.AddReg
+
+[SPLITTER.I.WaveRender14.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render14Name%
+
+[SPLITTER.I.TopologyRender14]
+AddReg = SPLITTER.I.TopologyRender14.AddReg
+
+[SPLITTER.I.TopologyRender14.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render14Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; render interfaces: cable 15 (bus A5)
+;======================================================
+[SPLITTER.I.WaveRender15]
+AddReg = SPLITTER.I.WaveRender15.AddReg
+
+[SPLITTER.I.WaveRender15.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render15Name%
+
+[SPLITTER.I.TopologyRender15]
+AddReg = SPLITTER.I.TopologyRender15.AddReg
+
+[SPLITTER.I.TopologyRender15.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render15Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; render interfaces: cable 16 (bus B3)
+;======================================================
+[SPLITTER.I.WaveRender16]
+AddReg = SPLITTER.I.WaveRender16.AddReg
+
+[SPLITTER.I.WaveRender16.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render16Name%
+
+[SPLITTER.I.TopologyRender16]
+AddReg = SPLITTER.I.TopologyRender16.AddReg
+
+[SPLITTER.I.TopologyRender16.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Render16Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 ;======================================================
 ; capture interfaces: cable 1
 ;======================================================
@@ -550,6 +676,110 @@ HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
 ; Opt in to pull (event-driven) mode.
 HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 
+
+;======================================================
+; capture interfaces: cable 12
+;======================================================
+[SPLITTER.I.WaveCapture12]
+AddReg = SPLITTER.I.WaveCapture12.AddReg
+
+[SPLITTER.I.WaveCapture12.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture12Name%
+
+[SPLITTER.I.TopologyCapture12]
+AddReg = SPLITTER.I.TopologyCapture12.AddReg
+
+[SPLITTER.I.TopologyCapture12.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture12Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; capture interfaces: cable 13
+;======================================================
+[SPLITTER.I.WaveCapture13]
+AddReg = SPLITTER.I.WaveCapture13.AddReg
+
+[SPLITTER.I.WaveCapture13.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture13Name%
+
+[SPLITTER.I.TopologyCapture13]
+AddReg = SPLITTER.I.TopologyCapture13.AddReg
+
+[SPLITTER.I.TopologyCapture13.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture13Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; capture interfaces: cable 14 (bus A4)
+;======================================================
+[SPLITTER.I.WaveCapture14]
+AddReg = SPLITTER.I.WaveCapture14.AddReg
+
+[SPLITTER.I.WaveCapture14.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture14Name%
+
+[SPLITTER.I.TopologyCapture14]
+AddReg = SPLITTER.I.TopologyCapture14.AddReg
+
+[SPLITTER.I.TopologyCapture14.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture14Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; capture interfaces: cable 15 (bus A5)
+;======================================================
+[SPLITTER.I.WaveCapture15]
+AddReg = SPLITTER.I.WaveCapture15.AddReg
+
+[SPLITTER.I.WaveCapture15.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture15Name%
+
+[SPLITTER.I.TopologyCapture15]
+AddReg = SPLITTER.I.TopologyCapture15.AddReg
+
+[SPLITTER.I.TopologyCapture15.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture15Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+
+;======================================================
+; capture interfaces: cable 16 (bus B3)
+;======================================================
+[SPLITTER.I.WaveCapture16]
+AddReg = SPLITTER.I.WaveCapture16.AddReg
+
+[SPLITTER.I.WaveCapture16.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture16Name%
+
+[SPLITTER.I.TopologyCapture16]
+AddReg = SPLITTER.I.TopologyCapture16.AddReg
+
+[SPLITTER.I.TopologyCapture16.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Capture16Name%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+; Opt in to pull (event-driven) mode.
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
 ;======================================================
 ; SPLITTER_SA
 ;======================================================
@@ -692,6 +922,66 @@ AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture11%,     SPLITTER.I.Wav
 AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture11%,     SPLITTER.I.WaveCapture11
 AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture11%, SPLITTER.I.TopologyCapture11
 AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture11%, SPLITTER.I.TopologyCapture11
+; cable 12: "Splitter 7" (playback)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveRender12%,     SPLITTER.I.WaveRender12
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveRender12%,     SPLITTER.I.WaveRender12
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveRender12%,     SPLITTER.I.WaveRender12
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyRender12%, SPLITTER.I.TopologyRender12
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyRender12%, SPLITTER.I.TopologyRender12
+; cable 12: "Splitter 7 Output" (recording)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveCapture12%,     SPLITTER.I.WaveCapture12
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture12%,     SPLITTER.I.WaveCapture12
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture12%,     SPLITTER.I.WaveCapture12
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture12%, SPLITTER.I.TopologyCapture12
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture12%, SPLITTER.I.TopologyCapture12
+; cable 13: "Splitter 8" (playback)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveRender13%,     SPLITTER.I.WaveRender13
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveRender13%,     SPLITTER.I.WaveRender13
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveRender13%,     SPLITTER.I.WaveRender13
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyRender13%, SPLITTER.I.TopologyRender13
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyRender13%, SPLITTER.I.TopologyRender13
+; cable 13: "Splitter 8 Output" (recording)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveCapture13%,     SPLITTER.I.WaveCapture13
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture13%,     SPLITTER.I.WaveCapture13
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture13%,     SPLITTER.I.WaveCapture13
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture13%, SPLITTER.I.TopologyCapture13
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture13%, SPLITTER.I.TopologyCapture13
+; cable 14: "Splitter A4 Input" (playback; bus A4 plays into it)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveRender14%,     SPLITTER.I.WaveRender14
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveRender14%,     SPLITTER.I.WaveRender14
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveRender14%,     SPLITTER.I.WaveRender14
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyRender14%, SPLITTER.I.TopologyRender14
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyRender14%, SPLITTER.I.TopologyRender14
+; cable 14: "Splitter A4" (recording; a microphone for apps)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveCapture14%,     SPLITTER.I.WaveCapture14
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture14%,     SPLITTER.I.WaveCapture14
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture14%,     SPLITTER.I.WaveCapture14
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture14%, SPLITTER.I.TopologyCapture14
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture14%, SPLITTER.I.TopologyCapture14
+; cable 15: "Splitter A5 Input" (playback; bus A5 plays into it)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveRender15%,     SPLITTER.I.WaveRender15
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveRender15%,     SPLITTER.I.WaveRender15
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveRender15%,     SPLITTER.I.WaveRender15
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyRender15%, SPLITTER.I.TopologyRender15
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyRender15%, SPLITTER.I.TopologyRender15
+; cable 15: "Splitter A5" (recording; a microphone for apps)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveCapture15%,     SPLITTER.I.WaveCapture15
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture15%,     SPLITTER.I.WaveCapture15
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture15%,     SPLITTER.I.WaveCapture15
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture15%, SPLITTER.I.TopologyCapture15
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture15%, SPLITTER.I.TopologyCapture15
+; cable 16: "Splitter B3 Input" (playback; bus B3 plays into it)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveRender16%,     SPLITTER.I.WaveRender16
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveRender16%,     SPLITTER.I.WaveRender16
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveRender16%,     SPLITTER.I.WaveRender16
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyRender16%, SPLITTER.I.TopologyRender16
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyRender16%, SPLITTER.I.TopologyRender16
+; cable 16: "Splitter B3" (recording; a microphone for apps)
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveCapture16%,     SPLITTER.I.WaveCapture16
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveCapture16%,     SPLITTER.I.WaveCapture16
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveCapture16%,     SPLITTER.I.WaveCapture16
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyCapture16%, SPLITTER.I.TopologyCapture16
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyCapture16%, SPLITTER.I.TopologyCapture16
 
 [SPLITTER_SA.NT.Services]
 AddService = Splitter,0x00000002,Splitter_Service_Inst
@@ -749,6 +1039,16 @@ KSNAME_WaveRender10="WaveRender10"
 KSNAME_TopologyRender10="TopologyRender10"
 KSNAME_WaveRender11="WaveRender11"
 KSNAME_TopologyRender11="TopologyRender11"
+KSNAME_WaveRender12="WaveRender12"
+KSNAME_TopologyRender12="TopologyRender12"
+KSNAME_WaveRender13="WaveRender13"
+KSNAME_TopologyRender13="TopologyRender13"
+KSNAME_WaveRender14="WaveRender14"
+KSNAME_TopologyRender14="TopologyRender14"
+KSNAME_WaveRender15="WaveRender15"
+KSNAME_TopologyRender15="TopologyRender15"
+KSNAME_WaveRender16="WaveRender16"
+KSNAME_TopologyRender16="TopologyRender16"
 KSNAME_WaveCapture1="WaveCapture1"
 KSNAME_TopologyCapture1="TopologyCapture1"
 KSNAME_WaveCapture2="WaveCapture2"
@@ -771,6 +1071,16 @@ KSNAME_WaveCapture10="WaveCapture10"
 KSNAME_TopologyCapture10="TopologyCapture10"
 KSNAME_WaveCapture11="WaveCapture11"
 KSNAME_TopologyCapture11="TopologyCapture11"
+KSNAME_WaveCapture12="WaveCapture12"
+KSNAME_TopologyCapture12="TopologyCapture12"
+KSNAME_WaveCapture13="WaveCapture13"
+KSNAME_TopologyCapture13="TopologyCapture13"
+KSNAME_WaveCapture14="WaveCapture14"
+KSNAME_TopologyCapture14="TopologyCapture14"
+KSNAME_WaveCapture15="WaveCapture15"
+KSNAME_TopologyCapture15="TopologyCapture15"
+KSNAME_WaveCapture16="WaveCapture16"
+KSNAME_TopologyCapture16="TopologyCapture16"
 
 Render1NameGUID="{1A780B41-2D47-48FD-A360-8633736A1A65}"
 Render2NameGUID="{411FEA45-CE4B-4ACD-BE45-CDF1E3ECCE8D}"
@@ -783,6 +1093,11 @@ Render8NameGUID="{1E6EF760-AE27-4026-97C9-EEAA33AE041C}"
 Render9NameGUID="{1FAD6D2A-8C72-49BE-BDBF-FEBC6C12CB22}"
 Render10NameGUID="{4BD119DD-4A8E-43E6-B757-8908DFECFDE8}"
 Render11NameGUID="{7BD083BD-3D3F-4FED-9F69-BBDAF69BFCAF}"
+Render12NameGUID="{FB6296EB-A4A4-4C30-BFEA-97A630C3FF1C}"
+Render13NameGUID="{C54EB980-C735-4FBF-8DD8-DAF67A5BE90A}"
+Render14NameGUID="{EFA02741-B261-41F7-A7F4-29F9B1F3E247}"
+Render15NameGUID="{FD4EE525-FEE9-4638-9983-2CF4F8D10183}"
+Render16NameGUID="{2FC3512B-2601-4CCD-9573-9663755F1500}"
 Capture1NameGUID="{639F53EE-7655-45F0-9D41-74AF077DD74C}"
 Capture2NameGUID="{94ED654B-1C92-4057-B296-436A5C66785A}"
 Capture3NameGUID="{CA8CFC11-7DE1-41FC-AC40-11ECC9191B15}"
@@ -794,6 +1109,11 @@ Capture8NameGUID="{DA73F8C4-C91C-47DA-8D9B-17217072A031}"
 Capture9NameGUID="{B75BAF61-47CA-4229-AF3B-A06AC1450D68}"
 Capture10NameGUID="{E027D191-6615-48FC-BFBA-E69B66305AA7}"
 Capture11NameGUID="{ABE63E7C-A285-4CEA-8A15-CAACEBB6817F}"
+Capture12NameGUID="{B7270BF5-ADBA-43CE-B0E9-95D6B786BC30}"
+Capture13NameGUID="{66F2B3BC-E713-423B-A781-60431EA2ACCE}"
+Capture14NameGUID="{79F4C0CF-70C4-4856-BA80-2ACD9EAEBA0B}"
+Capture15NameGUID="{B7595EE6-CE0A-46CB-B12F-9369341E406E}"
+Capture16NameGUID="{26C37517-FCBB-4855-BDD3-DAD5748B33CE}"
 
 Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
 KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
@@ -816,7 +1136,8 @@ DiskName     = "Splitter Driver Disk"
 SPLITTER_SA.DeviceDesc = "Splitter Cables"
 Splitter.SvcDesc       = "Splitter Cables (BananaSplit)"
 
-;; endpoint names: the strips' cables, then the buses' (A1, A2, A3, B1, B2)
+;; endpoint names: strips 1-6, buses A1, A2, A3, B1, B2, then (cables 12-16, from 0.3.0)
+;; strips 7, 8 and buses A4, A5, B3
 Render1Name  = "Splitter 1"
 Capture1Name = "Splitter 1 Output"
 Render2Name  = "Splitter 2"
@@ -839,3 +1160,13 @@ Render10Name  = "Splitter B1 Input"
 Capture10Name = "Splitter B1"
 Render11Name  = "Splitter B2 Input"
 Capture11Name = "Splitter B2"
+Render12Name  = "Splitter 7"
+Capture12Name = "Splitter 7 Output"
+Render13Name  = "Splitter 8"
+Capture13Name = "Splitter 8 Output"
+Render14Name  = "Splitter A4 Input"
+Capture14Name = "Splitter A4"
+Render15Name  = "Splitter A5 Input"
+Capture15Name = "Splitter A5"
+Render16Name  = "Splitter B3 Input"
+Capture16Name = "Splitter B3"

@@ -18,9 +18,9 @@ and memcpy before it is included.
 #ifndef _SPLITTER_CABLERULE_H_
 #define _SPLITTER_CABLERULE_H_
 
-// Eleven cables, one per BananaSplit channel; SPLITTER_CABLE_COUNT in
+// Sixteen cables, one per BananaSplit channel; SPLITTER_CABLE_COUNT in
 // common.h is checked against this.
-#define CABLE_RING_COUNT            11
+#define CABLE_RING_COUNT            16
 
 #define CABLE_RING_CHANNELS         2
 

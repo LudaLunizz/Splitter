@@ -1,17 +1,17 @@
 <#
 .SYNOPSIS
     Installs (or updates) Splitter: BananaSplit's virtual cables, one for
-    each of its eleven channels.
+    each of its sixteen channels.
 
 .DESCRIPTION
     Run install.cmd, which asks for administrator rights and runs this.
 
     Splitter is one virtual device ("Splitter Cables", hardware id
-    ROOT\Splitter) with eleven cables:
-      - strip N (1 to 6): a playback device "Splitter N" that apps play
+    ROOT\Splitter) with sixteen cables:
+      - strip N (1 to 8): a playback device "Splitter N" that apps play
         into, and a recording device "Splitter N Output" that BananaSplit's
         input strip N records;
-      - bus A1, A2, A3, B1 or B2: a playback device "Splitter B1 Input"
+      - bus A1 to A5 or B1 to B3: a playback device "Splitter B1 Input"
         (say) that the bus plays into, and a recording device "Splitter B1"
         that apps use as a microphone.
 
@@ -293,7 +293,7 @@ try {
         Write-Host 'Splitter is installed already: updating its driver...'
         $reboot = [SplitterSetup]::Update($hwid, $inf)
     } else {
-        Write-Host 'Installing Splitter (eleven cables)...'
+        Write-Host 'Installing Splitter (sixteen cables)...'
         $reboot = [SplitterSetup]::CreateAndInstall($hwid, $inf)
     }
 } catch {
