@@ -1,8 +1,9 @@
 /*++
 
-Splitter: the twenty-two endpoints (eleven cables, a render and a capture
+Splitter: the thirty-two endpoints (sixteen cables, a render and a capture
 half each). Cables 1..6 belong to the input strips, 7..11 to buses A1, A2,
-A3, B1, B2 (see common.h).
+A3, B1, B2, 12..13 to strips 7, 8 and 14..16 to buses A4, A5, B3 (see
+common.h).
 
 Derived from minipairs.h of Microsoft's SimpleAudioSample
 (Copyright (c) Microsoft Corporation, MS-PL; see LICENSE-MS-PL.txt).
@@ -144,6 +145,11 @@ SPLITTER_RENDER_MINIPAIR(8)
 SPLITTER_RENDER_MINIPAIR(9)
 SPLITTER_RENDER_MINIPAIR(10)
 SPLITTER_RENDER_MINIPAIR(11)
+SPLITTER_RENDER_MINIPAIR(12)
+SPLITTER_RENDER_MINIPAIR(13)
+SPLITTER_RENDER_MINIPAIR(14)
+SPLITTER_RENDER_MINIPAIR(15)
+SPLITTER_RENDER_MINIPAIR(16)
 
 SPLITTER_CAPTURE_MINIPAIR(1)
 SPLITTER_CAPTURE_MINIPAIR(2)
@@ -156,6 +162,11 @@ SPLITTER_CAPTURE_MINIPAIR(8)
 SPLITTER_CAPTURE_MINIPAIR(9)
 SPLITTER_CAPTURE_MINIPAIR(10)
 SPLITTER_CAPTURE_MINIPAIR(11)
+SPLITTER_CAPTURE_MINIPAIR(12)
+SPLITTER_CAPTURE_MINIPAIR(13)
+SPLITTER_CAPTURE_MINIPAIR(14)
+SPLITTER_CAPTURE_MINIPAIR(15)
+SPLITTER_CAPTURE_MINIPAIR(16)
 
 //=============================================================================
 //
@@ -175,6 +186,11 @@ PENDPOINT_MINIPAIR  g_RenderEndpoints[] =
     &CableRender9Miniports,
     &CableRender10Miniports,
     &CableRender11Miniports,
+    &CableRender12Miniports,
+    &CableRender13Miniports,
+    &CableRender14Miniports,
+    &CableRender15Miniports,
+    &CableRender16Miniports,
 };
 
 #define g_cRenderEndpoints  (SIZEOF_ARRAY(g_RenderEndpoints))
@@ -197,6 +213,11 @@ PENDPOINT_MINIPAIR  g_CaptureEndpoints[] =
     &CableCapture9Miniports,
     &CableCapture10Miniports,
     &CableCapture11Miniports,
+    &CableCapture12Miniports,
+    &CableCapture13Miniports,
+    &CableCapture14Miniports,
+    &CableCapture15Miniports,
+    &CableCapture16Miniports,
 };
 
 #define g_cCaptureEndpoints (SIZEOF_ARRAY(g_CaptureEndpoints))

@@ -66,7 +66,7 @@ sed 's/^/  /' SHA256SUMS.txt
 
 gh release create "$TAG" --repo "$REPO" ./* \
   --title "Splitter ${TAG#v} (test-signed)" \
-  --notes "BananaSplit's own virtual cables, one for each of its eleven channels (Splitter 1 to 6 for the strips, Splitter A1 to B2 for the buses). This build is test-signed: it installs only on a PC in test-signing mode. See README.txt in the zip." \
+  --notes "BananaSplit's own virtual cables, one for each of its sixteen channels (Splitter 1 to 8 for the strips, Splitter A1 to A5 and B1 to B3 for the buses). This build is test-signed: it installs only on a PC in test-signing mode. See README.txt in the zip." \
   --prerelease \
   --verify-tag
 echo "published $TAG as a pre-release under your GitHub account"

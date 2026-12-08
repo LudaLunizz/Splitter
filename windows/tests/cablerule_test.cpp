@@ -362,7 +362,7 @@ static void test_skip_ahead_threshold_counts_the_transfer() {
 
 static void test_ring_constants() {
     // README.md says 0.68 s and 256 KiB per cable and a 20 ms margin
-    CHECK(CABLE_RING_COUNT == 11);
+    CHECK(CABLE_RING_COUNT == 16);
     CHECK(CABLE_RING_FRAMES == 32768);
     CHECK(CABLE_RING_MARGIN_FRAMES == 960);
     CHECK(CABLE_RING_LATE_FRAMES == 3840);

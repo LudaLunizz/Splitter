@@ -48,27 +48,32 @@ Splitter 0.2.4, github.com/LudaLunizz/Splitter · about 1¾ hours plus a long ru
 <tr><td class="n">A1</td><td><b>If 0.1.0 is installed:</b> unzip the test package and double-click <code>install.cmd</code>. Expect: "Splitter 0.1.0 is installed … run
 uninstall.cmd" and "Nothing was changed". Then run this package's <code>uninstall.cmd</code>, restart if it asks, and go on with A2.</td><td class="r"></td></tr>
 <tr><td class="n">A2</td><td>Double-click <code>install.cmd</code> and allow it to make changes (Windows asks <b>once</b>; a second or third
-"allow changes" prompt is a FAIL). Expect: "Installing Splitter (eleven cables)…" (or "updating its driver" if
-v0.2.0 was installed), then a list of <b>22 cables</b>, each ending in "(Splitter Cables)". <b>No red text</b>, in particular not
+"allow changes" prompt is a FAIL). Expect: "Installing Splitter (sixteen cables)…" (or "updating its driver" if
+v0.2.0 was installed), then a list of <b>32 cables</b>, each ending in "(Splitter Cables)". <b>No red text</b>, in particular not
 "The property 'Count' cannot be found". <span class="ex">If it says a restart is needed, restart and look again.</span></td><td class="r"></td></tr>
-<tr><td class="n">A3</td><td><b>Playback</b> devices (Sound settings › More sound settings › Playback): <b>Splitter 1</b> to <b>Splitter 6</b>, and <b>Splitter A1 Input</b>,
-A2, A3, B1, B2 Input: 11 in all.</td><td class="r"></td></tr>
-<tr><td class="n">A4</td><td><b>Recording</b> devices: <b>Splitter 1 Output</b> to <b>Splitter 6 Output</b>, and <b>Splitter A1</b>, A2, A3, B1, B2: 11 in all.
-Splitter A1 to B2 show as <b>microphones</b>.</td><td class="r"></td></tr>
+<tr><td class="n">A3</td><td><b>Playback</b> devices (Sound settings › More sound settings › Playback): <b>Splitter 1</b> to <b>Splitter 8</b>, and <b>Splitter A1 Input</b>,
+A2, A3, A4, A5, B1, B2, B3 Input: 16 in all.</td><td class="r"></td></tr>
+<tr><td class="n">A4</td><td><b>Recording</b> devices: <b>Splitter 1 Output</b> to <b>Splitter 8 Output</b>, and <b>Splitter A1</b>, A2, A3, A4, A5, B1, B2, B3: 16 in all.
+Splitter A1 to B3 show as <b>microphones</b>.</td><td class="r"></td></tr>
 <tr><td class="n">A5</td><td>Device Manager › Sound, video and game controllers: <b>one</b> "Splitter Cables", with no yellow warning sign.
 Its Properties › Driver tab says <b>Driver Version 0.2.4.0</b>.</td><td class="r"></td></tr>
-<tr><td class="n">A6</td><td>Run <code>install.cmd</code> <b>a second time</b>. Expect: "Splitter is installed already: updating its driver…", no red text, the same 22 cables,
+<tr><td class="n">A6</td><td>Run <code>install.cmd</code> <b>a second time</b>. Expect: "Splitter is installed already: updating its driver…", no red text, the same 32 cables,
 and still only one "Splitter Cables" in Device Manager.</td><td class="r"></td></tr>
 <tr><td class="n">A7</td><td><b>Disabled device:</b> in Device Manager, right-click "Splitter Cables" › Disable device, then run <code>install.cmd</code>.
 Expect, in yellow, "Splitter is installed, but its device is disabled" and how to enable it; no red text, and it does <b>not</b> say a restart
-will bring the cables. Then right-click › Enable device: the 22 cables come back.</td><td class="r"></td></tr>
+will bring the cables. Then right-click › Enable device: the 32 cables come back.</td><td class="r"></td></tr>
 </table>
 
 <h2>B. BananaSplit</h2>
 <table>
 <tr><td class="n">B1</td><td>Start BananaSplit. The status line does <b>not</b> say "No virtual cables are installed". Menu › Virtual cables… shows Splitter with
-<b>all eleven cables</b> and none missing.</td><td class="r"></td></tr>
-<tr><td class="n">B2</td><td>In each channel's menu (strips 1–6, buses A1–B2) the cable can be switched on and off.</td><td class="r"></td></tr>
+<b>all sixteen cables</b> and none missing.</td><td class="r"></td></tr>
+<tr><td class="n">B2</td><td>In each channel's menu (strips 1–6, buses V1–V3, B1, B2) the cable can be switched on and off.</td><td class="r"></td></tr>
+<tr><td class="n">B2b</td><td><b>Larger layout</b> (BananaSplit 2.9.34 or later): press <b>+</b> next to <i>Inputs</i> twice, <i>Virtual</i> twice and <i>Outputs</i> once.
+Strips 7, 8 and buses V4, V5, B3 appear. Strip 7's menu names <b>Splitter 7</b>, strip 8's <b>Splitter 8</b>, B3's <b>Splitter B3</b>; switching V4's and V5's
+cable on names <b>Splitter A4</b> and <b>Splitter A5</b>. Play a browser into Splitter 7: strip 7's meter moves. Route strip 7 to B3 and record
+<b>Splitter B3</b> in Windows' Voice Recorder: the music is on it. Then press <b>−</b> back to 6 inputs, V1–V3, B1, B2: nothing breaks, and
+Menu › Virtual cables… still shows none missing.</td><td class="r"></td></tr>
 <tr><td class="n">B3</td><td><b>Strip:</b> play music in a browser with its output set to <b>Splitter 1</b> (Windows: Settings › Sound › Volume mixer, per app). Strip 1
 in BananaSplit shows the level and you hear it clean. Repeat for <b>Splitter 6</b>.</td><td class="r"></td></tr>
 <tr><td class="n">B4</td><td><b>Bus:</b> send strip 1 to bus B1. In Windows' Sound Recorder (or Discord) choose the microphone <b>Splitter B1</b> and record 10 seconds.
@@ -97,7 +102,7 @@ minute and wake it. Within a few seconds the music comes through BananaSplit aga
 <tr><td class="n">D1</td><td>Double-click <code>uninstall.cmd</code>. Expect "Removing test certificate … from Root" and "… from TrustedPublisher", then
 "Splitter is removed." (or "… Restart Windows to finish"; then restart). The Splitter cables are gone from Sound settings and Device
 Manager.</td><td class="r"></td></tr>
-<tr><td class="n">D2</td><td>Run <code>install.cmd</code> again, then go over A3, A4 and B1 once more. All 22 cables are back.</td><td class="r"></td></tr>
+<tr><td class="n">D2</td><td>Run <code>install.cmd</code> again, then go over A3, A4 and B1 once more. All 32 cables are back.</td><td class="r"></td></tr>
 <tr><td class="n">D3</td><td>BananaSplit's other cards and audio devices (speakers, headset, any VB-Audio cables) still work.</td><td class="r"></td></tr>
 </table>
 

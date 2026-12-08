@@ -1,17 +1,17 @@
 /*++
 
-Splitter: topology filters of the eleven cables.
+Splitter: topology filters of the sixteen cables.
 
 Derived from speakertoptable.h and micarray1toptable.h of Microsoft's
 SimpleAudioSample (Copyright (c) Microsoft Corporation, MS-PL; see
 LICENSE-MS-PL.txt).
 
-Each cable has two topology filters. A strip's cable (1..6):
+Each cable has two topology filters. A strip's cable (1..6, 12, 13):
 
   render  (apps play into it):    [0 from wave] ---> [1 speaker "Splitter N"]
   capture (BananaSplit reads it): [0 line in "Splitter N Output"] ---> [1 to wave]
 
-A bus's cable (7..11, buses A1..B2) is the other way round, so its capture
+A bus's cable (7..11 and 14..16, buses A1..B2 and A4, A5, B3) is the other way round, so its capture
 connector is a microphone:
 
   render  (BananaSplit plays into it): [0 from wave] ---> [1 speaker "Splitter B1 Input"]
@@ -136,7 +136,7 @@ PCCONNECTION_DESCRIPTOR CableCaptureTopoConnections[] =
 };
 
 //=============================================================================
-// One render topology filter per cable: N = 1..11.
+// One render topology filter per cable: N = 1..16.
 //
 #define SPLITTER_RENDER_TOPO(N)                                                 \
 static                                                                          \
@@ -190,7 +190,7 @@ PCFILTER_DESCRIPTOR CableRender##N##TopoFilterDescriptor =                      
 };
 
 //=============================================================================
-// One capture topology filter per cable: N = 1..11. CONNECTOR is the node type
+// One capture topology filter per cable: N = 1..16. CONNECTOR is the node type
 // of its connector pin: a line in for the strips' cables, which only
 // BananaSplit records, and a microphone for the buses' cables, which apps
 // record.
@@ -257,6 +257,11 @@ SPLITTER_RENDER_TOPO(8)     // A2
 SPLITTER_RENDER_TOPO(9)     // A3
 SPLITTER_RENDER_TOPO(10)    // B1
 SPLITTER_RENDER_TOPO(11)    // B2
+SPLITTER_RENDER_TOPO(12)    // strip 7
+SPLITTER_RENDER_TOPO(13)    // strip 8
+SPLITTER_RENDER_TOPO(14)    // A4
+SPLITTER_RENDER_TOPO(15)    // A5
+SPLITTER_RENDER_TOPO(16)    // B3
 
 SPLITTER_CAPTURE_TOPO(1, KSNODETYPE_LINE_CONNECTOR)
 SPLITTER_CAPTURE_TOPO(2, KSNODETYPE_LINE_CONNECTOR)
@@ -269,5 +274,10 @@ SPLITTER_CAPTURE_TOPO(8, KSNODETYPE_MICROPHONE)     // A2
 SPLITTER_CAPTURE_TOPO(9, KSNODETYPE_MICROPHONE)     // A3
 SPLITTER_CAPTURE_TOPO(10, KSNODETYPE_MICROPHONE)    // B1
 SPLITTER_CAPTURE_TOPO(11, KSNODETYPE_MICROPHONE)    // B2
+SPLITTER_CAPTURE_TOPO(12, KSNODETYPE_LINE_CONNECTOR)    // strip 7
+SPLITTER_CAPTURE_TOPO(13, KSNODETYPE_LINE_CONNECTOR)    // strip 8
+SPLITTER_CAPTURE_TOPO(14, KSNODETYPE_MICROPHONE)    // A4
+SPLITTER_CAPTURE_TOPO(15, KSNODETYPE_MICROPHONE)    // A5
+SPLITTER_CAPTURE_TOPO(16, KSNODETYPE_MICROPHONE)    // B3
 
 #endif // _SPLITTER_CABLETOPTABLE_H_
