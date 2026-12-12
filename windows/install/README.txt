@@ -1,8 +1,10 @@
-Splitter @VERSION@ for Windows - BananaSplit's own virtual cables, one per channel
-==================================================================================
+Splitter @VERSION@ for Windows - sixteen free virtual cables
+============================================================
 
-Splitter adds sixteen virtual cables to Windows, one for each BananaSplit
-channel.
+Splitter adds sixteen virtual cables to Windows. Whatever an app plays
+into one end of a cable, another app can record from the other end. Any
+app can use them; BananaSplit is not needed. The cables are named after
+BananaSplit's channels, one for each.
 
 The eight input strips. The cable of strip N (1 to 8) is:
 

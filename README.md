@@ -4,10 +4,43 @@
 [![Release](https://img.shields.io/github/v/release/LudaLunizz/Splitter?include_prereleases&sort=semver)](https://github.com/LudaLunizz/Splitter/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Splitter is BananaSplit's own set of virtual cables, packaged separately
-from BananaSplit. It gives every BananaSplit channel a cable of its own:
-the eight input strips and the eight buses. With it, BananaSplit for Windows
-doesn't need VB-Audio's cables any more.
+Splitter is a free, open-source set of sixteen virtual cables for Windows.
+A virtual cable is a pair of sound devices: whatever an app plays into one
+end, another app can record from the other end. Use it to send a game or a
+browser into OBS or Discord on its own channel, to record one app's sound,
+or to feed one app's output into another app as a microphone. It works with
+any app; you don't need BananaSplit for it.
+
+Splitter was made for [BananaSplit](https://github.com/LudaLunizz/BananaSplit),
+and its cables are named after BananaSplit's channels, but each one is an
+ordinary cable that any app can use.
+
+## Using it on its own
+
+Every cable has a playback end and a recording end. Play into the first,
+record from the second:
+
+| Cable | Play into (playback device) | Record from (recording device) |
+| --- | --- | --- |
+| 1 to 8 | `Splitter 1` … `Splitter 8` | `Splitter 1 Output` … `Splitter 8 Output` |
+| A1 to A5, B1 to B3 | `Splitter A1 Input` … `Splitter B3 Input` | `Splitter A1` … `Splitter B3` |
+
+For example, to give OBS a game's sound on a track of its own: set the
+game's output to `Splitter 1` (Windows Settings ▸ System ▸ Sound ▸ Volume
+mixer, or the game's own audio settings) and add `Splitter 1 Output` to OBS
+as an audio input. To hear a cable as well, open `Splitter 1 Output` in the
+Sound control panel, Listen tab, and tick "Listen to this device".
+
+Right now every release is **test-signed**: Windows loads it only in
+test-signing mode, with Secure Boot off (see
+[Signing](#signing-why-this-build-only-runs-in-test-mode)). A build that
+installs on any PC needs Microsoft's signature, which is still to come.
+
+## The cables and BananaSplit's channels
+
+With BananaSplit, the cables give every BananaSplit channel a cable of its
+own: the eight input strips and the eight buses. With them, BananaSplit
+for Windows doesn't need VB-Audio's cables any more.
 
 A strip's cable takes sound from apps into the strip, and the cable's number
 is the strip's number:
