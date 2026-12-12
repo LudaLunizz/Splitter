@@ -24,7 +24,7 @@ Signature   = "$Windows NT$"
 Class       = MEDIA
 Provider    = %ProviderName%
 ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
-DriverVer   = 12/08/2026,0.3.0.0
+DriverVer   = 12/12/2026,0.3.1.0
 CatalogFile = splitter.cat
 PnpLockDown = 1
 
