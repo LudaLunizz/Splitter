@@ -70,7 +70,11 @@ sed 's/^/  /' SHA256SUMS.txt
 cd "$CLONE"
 gh release create "$TAG" --repo "$REPO" "$WORK"/files/* \
   --title "Splitter ${TAG#v} (test-signed)" \
-  --notes "BananaSplit's own virtual cables, one for each of its sixteen channels (Splitter 1 to 8 for the strips, Splitter A1 to A5 and B1 to B3 for the buses). This build is test-signed: it installs only on a PC in test-signing mode. See README.txt in the zip." \
+  --notes "Sixteen free virtual cables for Windows. Whatever an app plays into one end of a cable, another app can record from the other end: route a game into OBS, a browser into Discord, or one app's sound into another as a microphone. Any app can use them; BananaSplit is not needed. The cables are named after BananaSplit's channels (Splitter 1 to 8, Splitter A1 to A5 and B1 to B3).
+
+**Test-signed:** Windows loads this build only in test-signing mode, with Secure Boot off; README.txt in the zip explains how. Some games' anti-cheat won't run in test mode.
+
+Licence: MIT; the files that come from Microsoft's SimpleAudioSample are also under MS-PL (both licences are in the zip)." \
   --prerelease \
   --verify-tag
 echo "published $TAG as a pre-release under your GitHub account"
