@@ -9,7 +9,7 @@
        with VERSION and Source/Main/Splitter.rc. -->
   <ItemDefinitionGroup>
     <Inf>
-      <TimeStamp>0.3.0.0</TimeStamp>
+      <TimeStamp>0.3.1.0</TimeStamp>
     </Inf>
   </ItemDefinitionGroup>
 </Project>
