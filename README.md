@@ -289,6 +289,8 @@ problems go to the private form, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
+Copyright © 2026 LudaLunizz.
+
 The licence is MIT (`LICENSE`). Files derived from Microsoft's sample keep
 Microsoft's copyright notice and are also under the Microsoft Public License
 (`windows/driver/LICENSE-MS-PL.txt`).
